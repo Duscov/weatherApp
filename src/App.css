@@ -1,0 +1,223 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: url('./img/sky.jpg') no-repeat center center fixed; /* светлая тема */
+    background-size: cover;
+}
+
+body.dark {
+    background: url('./img/weather.jpeg') no-repeat center center fixed; /* тёмная тема */
+    background-size: cover;
+}
+
+
+:root {
+    --bg: rgba(245, 247, 251, 0.85); /* полупрозрачный фон, чтобы картинка просвечивала */
+    --card: rgba(255, 255, 255, 0.85);
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #2563eb;
+}
+
+.dark {
+    --bg: rgba(11, 18, 32, 0.85);
+    --card: rgba(7, 17, 39, 0.85);
+    --text: #e6eef8;
+    --muted: #9fb0d8;
+    --accent: #60a5fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body,
+html,
+#root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: var(--text);
+}
+
+.app-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.controls button {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.dark .controls button {
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 20px;
+    padding: 24px;
+    align-items: start;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 18px rgba(2, 6, 23, 0.08);
+    color: var(--text);
+}
+
+.info-card {
+    text-align: center;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.form-row label {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.form-row input,
+.form-row select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: transparent;
+    color: var(--text);
+}
+
+.dark .form-row input,
+.dark .form-row select {
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+button.primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button.ghost {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+.data-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.weather-current {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.weather-current .meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.weather-current img {
+    width: 86px;
+    height: 86px;
+}
+
+.forecast-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* всегда 5 колонок */
+    gap: 10px;
+}
+
+.forecast-day {
+    text-align: center;
+    padding: 8px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.02));
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+
+.app-footer {
+    text-align: center;
+    padding: 12px 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: auto;
+}
+
+/* Адаптив под разные устройства */
+@media (max-width: 880px) {
+    .main-grid {
+        grid-template-columns: 1fr; /* одна колонка */
+        padding: 14px;
+    }
+    .left-column, .right-column {
+        width: 100%; /* на мобиле занимают всю ширину */
+    }
+}
